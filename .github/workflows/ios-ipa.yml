@@ -26,7 +26,8 @@ jobs:
     runs-on: macos-26
     timeout-minutes: 60
     env:
-      EXPO_PUBLIC_API_URL: ${{ needs.backend.outputs.api_url }}
+      # URL công khai (không phải bí mật) của Worker đã deploy; ưu tiên URL từ job backend nếu có.
+      EXPO_PUBLIC_API_URL: ${{ needs.backend.outputs.api_url || 'https://savebite-api.savebite-fc3018.workers.dev' }}
       EXPO_NO_TELEMETRY: '1'
     steps:
       - uses: actions/checkout@v4
