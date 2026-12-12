@@ -1,3 +1,4 @@
+import { api, ApiError, remoteOr } from '@/data/api/client';
 import { merchants } from '@/data/mock/merchants';
 import { offers } from '@/data/mock/offers';
 import type { Merchant, Offer, OfferWithMerchant } from '@/types';
@@ -13,25 +14,61 @@ function withMerchant(offer: Offer): OfferWithMerchant {
 export const normalize = (s: string) =>
   s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'd').toLowerCase().trim();
 
+// ---- API payloads (backend/src/index.ts) → app models: image URLs become expo-image sources ----
+type ApiMerchant = Omit<Merchant, 'photo'> & { photo?: string };
+type ApiOffer = Omit<OfferWithMerchant, 'image' | 'merchant'> & {
+  image: string;
+  merchant: ApiMerchant;
+};
+
+const fromApi = (o: ApiOffer): OfferWithMerchant => ({
+  ...o,
+  image: { uri: o.image },
+  merchant: { ...o.merchant, photo: o.merchant.photo ? { uri: o.merchant.photo } : undefined },
+});
+
 export const offerRepository = {
-  /** Mock search: matches offer title or merchant name. */
-  async search(query: string): Promise<OfferWithMerchant[]> {
-    await simulateLatency();
-    const q = normalize(query);
-    if (!q) return [];
-    return offers
-      .map(withMerchant)
-      .filter((o) => normalize(o.title).includes(q) || normalize(o.merchant.name).includes(q));
+  /** Search by offer title or merchant name (server-side when the API is configured). */
+  search(query: string): Promise<OfferWithMerchant[]> {
+    return remoteOr(
+      async () =>
+        (await api<ApiOffer[]>(`/api/offers/search?q=${encodeURIComponent(query)}`)).map(fromApi),
+      async () => {
+        await simulateLatency();
+        const q = normalize(query);
+        if (!q) return [];
+        return offers
+          .map(withMerchant)
+          .filter((o) => normalize(o.title).includes(q) || normalize(o.merchant.name).includes(q));
+      },
+    );
   },
 
-  async list(): Promise<OfferWithMerchant[]> {
-    await simulateLatency();
-    return offers.map(withMerchant);
+  list(): Promise<OfferWithMerchant[]> {
+    return remoteOr(
+      async () => (await api<ApiOffer[]>('/api/offers')).map(fromApi),
+      async () => {
+        await simulateLatency();
+        return offers.map(withMerchant);
+      },
+    );
   },
 
-  async getById(id: string): Promise<OfferWithMerchant | undefined> {
-    await simulateLatency();
-    const offer = offers.find((o) => o.id === id);
-    return offer ? withMerchant(offer) : undefined;
+  getById(id: string): Promise<OfferWithMerchant | undefined> {
+    return remoteOr(
+      async () => {
+        try {
+          return fromApi(await api<ApiOffer>(`/api/offers/${encodeURIComponent(id)}`));
+        } catch (e) {
+          if (e instanceof ApiError && e.status === 404) return undefined;
+          throw e;
+        }
+      },
+      async () => {
+        await simulateLatency();
+        const offer = offers.find((o) => o.id === id);
+        return offer ? withMerchant(offer) : undefined;
+      },
+    );
   },
 };

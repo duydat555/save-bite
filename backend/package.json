@@ -1,0 +1,21 @@
+{
+  "name": "savebite-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "SaveBite API — Cloudflare Workers + D1 (free tier)",
+  "scripts": {
+    "dev": "node scripts/deploy.mjs --local-prepare && wrangler dev",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/",
+    "deploy": "node scripts/deploy.mjs"
+  },
+  "dependencies": {
+    "hono": "^4.7.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250101.0",
+    "typescript": "^5.6.0",
+    "wrangler": "^4.0.0"
+  }
+}

@@ -1,0 +1,105 @@
+# Build file .ipa cho iOS trên runner macOS của GitHub (không cần Mac/Xcode ở máy dev).
+#  - Chỉ tạo IPA *unsigned* (cài bằng Sideloadly / AltStore — họ ký lại bằng Apple ID miễn phí).
+#  - Push tag v* (vd v1.0.0) → đính kèm IPA vào GitHub Release.
+name: Build iOS IPA
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write # đính kèm IPA vào Release khi push tag
+
+concurrency:
+  group: ios-ipa-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    # Deploy (idempotent) để IPA trỏ đúng API cloud. Không có secret Cloudflare → bỏ qua, IPA dùng mock.
+    uses: ./.github/workflows/backend-deploy.yml
+    secrets: inherit
+
+  build:
+    needs: backend
+    runs-on: macos-26
+    timeout-minutes: 60
+    env:
+      EXPO_PUBLIC_API_URL: ${{ needs.backend.outputs.api_url }}
+      EXPO_NO_TELEMETRY: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Cài dependency
+        run: npm ci
+
+      - name: Đọc phiên bản
+        id: meta
+        run: |
+          echo "version=$(node -p "require('./app.json').expo.version")" >> "$GITHUB_OUTPUT"
+          echo "api=${EXPO_PUBLIC_API_URL:-<mock cục bộ>}" >> "$GITHUB_OUTPUT"
+
+      # Chỉ sinh thư mục ios/ trong runner (Continuous Native Generation) — không commit vào repo.
+      - name: expo prebuild (ios)
+        run: npx expo prebuild --platform ios --clean
+
+      - name: Tìm workspace / scheme
+        id: xc
+        run: |
+          WS=$(ls -d ios/*.xcworkspace | head -1)
+          echo "workspace=$WS" >> "$GITHUB_OUTPUT"
+          echo "scheme=$(basename "$WS" .xcworkspace)" >> "$GITHUB_OUTPUT"
+
+      # ---------- IPA unsigned ----------
+      - name: Build Release (unsigned)
+        run: |
+          set -o pipefail
+          xcodebuild \
+            -workspace "${{ steps.xc.outputs.workspace }}" \
+            -scheme "${{ steps.xc.outputs.scheme }}" \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build/unsigned \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            CURRENT_PROJECT_VERSION=${{ github.run_number }} \
+            build 2>&1 | tee build-unsigned.log | tail -n 40
+
+      - name: Đóng gói .ipa unsigned
+        run: |
+          APP=$(ls -d build/unsigned/Build/Products/Release-iphoneos/*.app | head -1)
+          rm -rf Payload && mkdir Payload && cp -R "$APP" Payload/
+          mkdir -p out
+          zip -qry "out/SaveBite-${{ steps.meta.outputs.version }}-b${{ github.run_number }}-unsigned.ipa" Payload
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SaveBite-ipa-${{ steps.meta.outputs.version }}-b${{ github.run_number }}
+          path: out/*.ipa
+          if-no-files-found: error
+
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: build-logs
+          path: build-*.log
+
+      - name: Đính kèm IPA vào GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: out/*.ipa
+          generate_release_notes: true
+
+      - name: Tóm tắt
+        run: |
+          {
+            echo "### SaveBite ${{ steps.meta.outputs.version }} (build ${{ github.run_number }})"
+            echo "- API: ${{ steps.meta.outputs.api }}"
+            echo "- IPA unsigned: cài bằng Sideloadly / AltStore (ký lại bằng Apple ID)."
+          } >> "$GITHUB_STEP_SUMMARY"

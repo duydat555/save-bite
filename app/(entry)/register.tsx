@@ -32,7 +32,13 @@ export default function Register() {
     if (next.name || next.email || next.password) return;
 
     setBusy(true);
-    const user = await authService.register(name.trim(), email.trim());
+    let user;
+    try {
+      user = await authService.register(name.trim(), email.trim(), password);
+    } catch {
+      setBusy(false);
+      return setErrors({ email: ERROR_GENERIC }); // e.g. email already registered
+    }
     setBusy(false);
     router.push({
       pathname: '/(entry)/verify-email',

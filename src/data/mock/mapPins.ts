@@ -10,6 +10,16 @@ export const MERCHANT_COORDS: Record<string, LatLng> = {
   'merchant-tiem-banh-a': { latitude: 15.9747, longitude: 108.2545 },
   'merchant-bep-xanh-campus': { latitude: 15.9761, longitude: 108.2517 },
   'merchant-quay-rau-c': { latitude: 15.9769, longitude: 108.2547 },
+  // Merchants of the free (0đ) dishes — NOT part of the Figma map pins ("Bản đồ · 3"), so MAP_PINS stays unchanged.
+  'merchant-hu-tieu-co-ba': { latitude: 15.9758, longitude: 108.2538 },
+  'merchant-banh-mi-ba-hai': { latitude: 15.9742, longitude: 108.2531 },
+  'merchant-xoi-chi-lan': { latitude: 15.9764, longitude: 108.2509 },
+  'merchant-com-tam-sai-gon': { latitude: 15.9738, longitude: 108.2549 },
+  'merchant-pho-ong-tu': { latitude: 15.9771, longitude: 108.2536 },
+  'merchant-bun-hue-di-nam': { latitude: 15.9733, longitude: 108.2514 },
+  'merchant-chao-bac-sau': { latitude: 15.9752, longitude: 108.2541 },
+  'merchant-bun-rieu-di-bay': { latitude: 15.9766, longitude: 108.2522 },
+  'merchant-banh-cuon-co-huong': { latitude: 15.9745, longitude: 108.2557 },
 };
 
 // SB-016 shows one price pin per offer ("Bản đồ · 3"). Tiệm Bánh A has two offers: the second pin is nudged ~55 m north

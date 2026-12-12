@@ -1,3 +1,5 @@
+import type { ImageSource } from 'expo-image';
+
 // Draft models — see docs/05-DATA-MODEL.md. Extend per screen as Figma content is read.
 
 export type OfferCategory = 'bakery' | 'meal' | 'produce' | 'surprise';
@@ -13,7 +15,7 @@ export type Merchant = {
   id: string;
   name: string; // "Tiệm Bánh A"
   distanceM?: number; // 450 → "450m"; unknown for some merchants in Figma
-  photo?: number; // storefront photo on the merchant page (SB-038)
+  photo?: ImageSource | number; // storefront photo on the merchant page (SB-038)
   coord?: { latitude: number; longitude: number }; // demo coordinate shared by every map screen
   pickupPoint?: string; // "Điểm nhận A · ĐH Đà Nẵng · 450m" (SB-034 / SB-056); only known for Tiệm Bánh A
 };
@@ -27,7 +29,7 @@ export type Offer = {
   remaining: number;
   pickupStart: string; // "17:00"
   pickupEnd: string; // "18:00"
-  image: number; // local asset (require)
+  image: ImageSource | number; // local asset (require) or remote { uri } from the API
   listTitle?: string; // longer title used on the merchant page (e.g. "Túi bánh bất ngờ cuối ngày")
   unit?: string; // stock unit, default "phần" (surprise bags use "túi")
 };

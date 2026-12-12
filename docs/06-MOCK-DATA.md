@@ -10,3 +10,7 @@ Dữ liệu đã chắc chắn từ Figma: người dùng "Minh Anh", khu "Đà 
 - 3 merchant, 4 offer (SB-015), 2 đơn đã hoàn tất cố định (SB-060: Bánh sừng bò bơ Pháp 17/10, Cơm gà áp chảo & rau củ 14/10), số liệu tác động 3 đơn / 4 món (SB-091).
 - Đơn giữ chỗ lưu AsyncStorage (`savebite.reservations`); đơn đầu tiên có vé SB-001 / mã SB-A125 như Figma, đơn sau tăng dần.
 - Ngày giả lập "Thứ Hai, 19/10" và khung giờ đã đóng 15:00–16:00 là fixture lấy từ SB-051 (`src/constants/demo.ts`).
+
+## Món 0đ (cứu thực phẩm cuối ngày) — 2026-12-12
+
+9 món `priceVnd: 0`, mỗi món một merchant mẫu quanh khu học xá (toạ độ giả): Hủ tiếu Nam Vang, Bánh mì thịt nguội, Xôi gà xé hành phi, Cơm tấm sườn bì chả, Phở bò tái, Bún bò Huế, Cháo lòng, Bún riêu cua, Bánh cuốn nhân thịt. Nguồn sự thật: `backend/seed/data.mjs` (D1) và bản offline `src/data/mock/*`. Ảnh: `assets/images/offers/free/` (Wikimedia Commons, xem CREDITS.md). Giá hiển thị là "0đ" — Figma chưa có biến thể "Miễn phí"; cần hỏi chủ dự án nếu muốn đổi nhãn.

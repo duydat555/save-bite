@@ -1,0 +1,8 @@
+node_modules/
+.wrangler/
+.wrangler-deploy.toml
+.wrangler-output.ndjson
+.api-url
+public/
+seed/seed.sql
+.dev.vars

@@ -2,6 +2,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 
 export const storageKeys = {
   session: 'savebite.session',
+  token: 'savebite.token',
+  deviceId: 'savebite.deviceId',
 } as const;
 
 export const storage = {

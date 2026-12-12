@@ -119,3 +119,11 @@
 - **SB-014:** thẻ đơn đang chờ cao 96. **SB-049:** gap 16, dock 152. **SB-054:** sheet y332, nút cách 10, cách đáy 52. **SB-060/061:** chữ trong thẻ đơn bắt đầu tại x132; timeline 110 cao; nút "Chỉ đường" 50.
 - **SB-093:** bán kính seed **800 m** (trước ghi nhầm 500 m); thẻ 92 cao, nhãn "Mặc định" 71×22. **SB-095:** hàng 88 cao, chip chia đều, chấm chưa đọc 5pt. **SB-097/098/099/100:** khoảng cách đều 20, icon 32, hero tác động mascot 100.
 - Nối SB-042 (từ khối tên cửa hàng ở SB-038). Thêm test phủ route cho inventory.
+
+## 2026-12-12 — Backend cloud, món 0đ, build IPA
+
+- **Backend** `backend/` (Cloudflare Workers + D1 + Hono, free tier): offers/merchants/tìm kiếm, đăng ký/đăng nhập (PBKDF2 + JWT), giữ chỗ trừ kho có điều kiện (409 `sold_out` → màn SB-056 stock-changed), cron nạp lại kho hằng ngày. `scripts/deploy.mjs` tự tạo D1, migrate, seed, deploy, sinh `AUTH_SECRET`, health check — idempotent. Xem `backend/README.md`.
+- **App** nối API qua `src/data/api/client.ts` (`EXPO_PUBLIC_API_URL`). Repositories chạy remote-first, tự rơi về mock cục bộ khi chưa cấu hình / mất mạng / lỗi 5xx. `Offer.image`, `Merchant.photo` nhận cả `require()` lẫn `{ uri }`.
+- **Mock mới**: 9 món 0đ (hủ tiếu Nam Vang, bánh mì thịt nguội, xôi gà, cơm tấm, phở bò, bún bò Huế, cháo lòng, bún riêu, bánh cuốn) + 9 merchant, ảnh Wikimedia Commons (`assets/images/offers/free/CREDITS.md`). Home/Category/Search sẽ hiện thêm các món này (Figma SB-015 chỉ có 4 món) — `MAP_PINS` giữ nguyên 3 ghim như Figma.
+- **GitHub Actions**: `ci.yml` (tsc, lint, jest, typecheck backend), `backend-deploy.yml`, `ios-ipa.yml` (macos-26: prebuild + xcodebuild → IPA unsigned; có secret chứng chỉ thì thêm IPA đã ký; tag `v*` đính kèm Release). `app.json` thêm `bundleIdentifier` `com.savebite.app`.
+- Chưa kiểm chứng được tại máy Windows: deploy lên Cloudflare thật (cần token — chưa có) và build IPA trên runner macOS. Backend đã test local bằng `wrangler dev` (D1 local).

@@ -1,0 +1,21 @@
+name = "savebite-api"
+main = "src/index.ts"
+compatibility_date = "2025-09-01"
+workers_dev = true
+
+# Ảnh mock (public/img) do scripts/deploy.mjs copy từ assets/images/offers — không commit trùng lặp.
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "save-bite-db"
+# D1 do chủ dự án tạo sẵn; deploy.mjs vẫn tự tìm theo tên và tạo mới nếu chưa có.
+database_id = "a780e89a-c693-4e48-a8b5-1524bfdad18a"
+migrations_dir = "migrations"
+
+# Hàng ngày 00:00 giờ VN (17:00 UTC): nạp lại số lượng món để demo không bị hết hàng.
+[triggers]
+crons = ["0 17 * * *"]

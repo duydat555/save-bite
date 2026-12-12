@@ -8,6 +8,7 @@ import { AllergenNotice } from '@/components/features/AllergenNotice';
 import { AppBar } from '@/components/ui/AppBar';
 import { Button } from '@/components/ui/Button';
 import { Text } from '@/components/ui/Text';
+import { ApiError } from '@/data/api/client';
 import { duration } from '@/design-system/motion';
 import { colors, layout, radius } from '@/design-system/tokens';
 import { useOffer } from '@/features/offer/useOffer';
@@ -47,11 +48,20 @@ export default function ReserveSummary() {
       });
       return;
     }
-    const [reservation] = await Promise.all([
-      orderService.createReservation(offer.id, n),
-      wait(PROCESSING_MS),
-    ]);
-    router.replace({ pathname: '/reserve/success', params: { id: reservation.id } });
+    try {
+      const [reservation] = await Promise.all([
+        orderService.createReservation(offer.id, n),
+        wait(PROCESSING_MS),
+      ]);
+      router.replace({ pathname: '/reserve/success', params: { id: reservation.id } });
+    } catch (e) {
+      // Server answers: 409 sold_out → someone took the last portions (SB-056); anything else → connection failed.
+      router.replace({
+        pathname:
+          e instanceof ApiError && e.status === 409 ? '/reserve/stock-changed' : '/reserve/failed',
+        params: { offerId: offer.id, qty: String(n) },
+      });
+    }
   }, [offer, n]);
 
   // SB-054 sheet confirmed → run the (idempotent) confirm once per tick.

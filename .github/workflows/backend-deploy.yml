@@ -1,0 +1,60 @@
+# Tự động tạo/cập nhật toàn bộ backend trên Cloudflare (Worker + D1 + ảnh mock) — không cần thao tác tay.
+# Chỉ cần 2 secret của repo (tạo một lần): CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID — xem backend/README.md.
+name: Deploy backend (Cloudflare)
+
+on:
+  push:
+    branches: [master, main]
+    paths:
+      - backend/**
+      - assets/images/offers/**
+      - .github/workflows/backend-deploy.yml
+  workflow_dispatch:
+  workflow_call:
+    outputs:
+      api_url:
+        description: URL của API sau khi deploy (rỗng nếu chưa cấu hình secret)
+        value: ${{ jobs.deploy.outputs.api_url }}
+
+concurrency:
+  group: backend-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    outputs:
+      api_url: ${{ steps.deploy.outputs.api_url }}
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - name: Kiểm tra secret
+        id: gate
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "::warning::Chưa có secret CLOUDFLARE_API_TOKEN — bỏ qua deploy backend (app sẽ dùng mock cục bộ). Xem backend/README.md."
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v4
+        if: steps.gate.outputs.enabled == 'true'
+      - uses: actions/setup-node@v4
+        if: steps.gate.outputs.enabled == 'true'
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - name: Cài dependency backend
+        if: steps.gate.outputs.enabled == 'true'
+        working-directory: backend
+        run: npm ci
+      - name: Deploy (D1 + migrations + seed + Worker + secret + health check)
+        id: deploy
+        if: steps.gate.outputs.enabled == 'true'
+        working-directory: backend
+        run: node scripts/deploy.mjs
+      - name: Tóm tắt
+        if: steps.gate.outputs.enabled == 'true'
+        run: echo "### Backend chạy tại ${{ steps.deploy.outputs.api_url }}" >> "$GITHUB_STEP_SUMMARY"

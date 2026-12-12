@@ -1,12 +1,24 @@
 import { offerRepository } from '@/data/repositories/offerRepository';
 import { toCardProps } from '@/features/discovery/offerPresenter';
 
+jest.mock('@react-native-async-storage/async-storage', () =>
+  require('@react-native-async-storage/async-storage/jest/async-storage-mock'),
+);
 jest.mock('@/data/repositories/latency', () => ({ simulateLatency: () => Promise.resolve() }));
 
 describe('offerRepository', () => {
+  it('has free (0đ) dishes such as hủ tiếu and bánh mì', async () => {
+    const free = (await offerRepository.list()).filter((o) => o.priceVnd === 0);
+    expect(free.map((o) => o.title)).toEqual(
+      expect.arrayContaining(['Hủ tiếu Nam Vang', 'Bánh mì thịt nguội']),
+    );
+    expect(free.length).toBeGreaterThanOrEqual(9);
+  });
+
   it('lists offers joined with their merchant', async () => {
     const list = await offerRepository.list();
-    expect(list).toHaveLength(5);
+    expect(list).toHaveLength(14); // 5 Figma offers + 9 free (0đ) dishes
+    expect(list.slice(0, 5).map((o) => o.id)).toContain('offer-banh-mi-men-tu-nhien');
     expect(list.every((o) => o.merchant?.id === o.merchantId)).toBe(true);
   });
 

@@ -2,6 +2,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
+import { tokenStore } from '@/data/api/client';
 import { storageKeys } from '@/data/storage';
 import type { Session, User } from '@/types';
 
@@ -22,7 +23,10 @@ export const useSessionStore = create<SessionState>()(
       signIn: (user) => set({ user, isGuest: false }),
       continueAsGuest: () => set({ user: null, isGuest: true }),
       completeOnboarding: () => set({ hasSeenOnboarding: true }),
-      signOut: () => set({ user: null, isGuest: false }),
+      signOut: () => {
+        void tokenStore.clear();
+        set({ user: null, isGuest: false });
+      },
       updateUser: (patch) => set((s) => (s.user ? { user: { ...s.user, ...patch } } : s)),
     }),
     { name: storageKeys.session, storage: createJSONStorage(() => AsyncStorage) },
