@@ -115,6 +115,7 @@ export default function PantryTab() {
       </View>
 
       <ScrollView
+        contentInsetAdjustmentBehavior="automatic"
         contentContainerStyle={[
           empty ? styles.contentEmpty : styles.content,
           { paddingBottom: layout.scrollBottomPadding },

@@ -70,6 +70,7 @@ export default function OrdersTab() {
       <View style={{ height: insets.top }} />
       <LargeTitleBar title={view === 'pending' ? 'Đang chờ nhận' : 'Đơn của tôi'} />
       <ScrollView
+        contentInsetAdjustmentBehavior="automatic"
         contentContainerStyle={styles.content}
         showsVerticalScrollIndicator={false}
         refreshControl={

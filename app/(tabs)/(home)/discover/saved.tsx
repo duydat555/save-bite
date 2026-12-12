@@ -2,7 +2,6 @@ import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
-import { StackTabBar } from '@/components/features/GlassTabBar';
 import { GlassButton } from '@/components/ui/GlassButton';
 import { SvgIcon } from '@/components/ui/SvgIcon';
 import { Text } from '@/components/ui/Text';
@@ -34,7 +33,11 @@ export default function Saved() {
           />
         }
       />
-      <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+      <ScrollView
+        contentInsetAdjustmentBehavior="automatic"
+        contentContainerStyle={styles.content}
+        showsVerticalScrollIndicator={false}
+      >
         <View style={styles.banner}>
           <SvgIcon name="heart" size={32} />
           <View style={{ gap: 2 }}>
@@ -54,7 +57,6 @@ export default function Saved() {
           </Text>
         </View>
       </ScrollView>
-      <StackTabBar />
     </View>
   );
 }

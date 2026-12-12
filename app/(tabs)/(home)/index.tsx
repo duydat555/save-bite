@@ -82,6 +82,7 @@ export default function DiscoverTab() {
         onPressNotifications={() => router.push('/account/notifications')}
       />
       <ScrollView
+        contentInsetAdjustmentBehavior="automatic"
         contentContainerStyle={styles.content}
         showsVerticalScrollIndicator={false}
         refreshControl={

@@ -46,7 +46,11 @@ export default function AccountTab() {
           </Pressable>
         }
       />
-      <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+      <ScrollView
+        contentInsetAdjustmentBehavior="automatic"
+        contentContainerStyle={styles.content}
+        showsVerticalScrollIndicator={false}
+      >
         <ProfileHeaderCard
           name={user?.displayName ?? 'Khách'}
           area={`${campus} · Bán kính đi bộ 1 km`}

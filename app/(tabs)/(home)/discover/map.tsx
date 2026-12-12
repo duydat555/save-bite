@@ -7,7 +7,6 @@ import { Marker, type Region } from 'react-native-maps';
 import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { StackTabBar } from '@/components/features/GlassTabBar';
 import { OfferListRow } from '@/components/features/OfferListRow';
 import { DetentSheet } from '@/components/ui/DetentSheet';
 import { Text } from '@/components/ui/Text';
@@ -290,7 +289,6 @@ export default function MapScreen() {
           )}
         </DetentSheet>
       </View>
-      <StackTabBar />
     </View>
   );
 }

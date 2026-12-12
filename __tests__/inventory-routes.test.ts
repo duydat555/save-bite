@@ -25,6 +25,7 @@ function routeExists(route: string): boolean {
     `app/${rel}/index.tsx`,
     `app/(tabs)/${rel}.tsx`,
     `app/(entry)/${rel}.tsx`,
+    `app/(tabs)/(home)/${rel.replace(/^\(tabs\)\//, '')}.tsx`, // Khám phá tab stack
     `app/${rel.replace(/^\(tabs\)\//, '(tabs)/')}.tsx`,
   ];
   return candidates.some((c) => fs.existsSync(path.join(ROOT, c)));

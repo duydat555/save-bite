@@ -1,55 +1,53 @@
-import { Tabs, type BottomTabNavigationOptions } from 'expo-router/js-tabs';
-import { Easing } from 'react-native';
-import { useReducedMotion } from 'react-native-reanimated';
+import { DefaultTheme, ThemeProvider } from 'expo-router';
+import { NativeTabs } from 'expo-router/native-tabs';
 
-import { GlassTabBar } from '@/components/features/GlassTabBar';
-import { duration, travel } from '@/design-system/motion';
-import { colors } from '@/design-system/tokens';
+import { colors, fontFamily } from '@/design-system/tokens';
 
-type Interpolator = NonNullable<BottomTabNavigationOptions['sceneStyleInterpolator']>;
+// Native system tab bar (UITabBarController): on iOS 26 it is drawn by the OS as real Liquid Glass — floating,
+// morphing selection, adapts to the content behind it and to accessibility settings. A JS view cannot do that.
+// Labels are localized; symbols are SF Symbols (same as the old custom bar). Scenes use the system transition.
+// iOS 26 ignores backgroundColor/blurEffect on the bar by design (the OS derives the glass from the content).
 
-// Tab scenes cross-fade; the incoming scene also rises ~10px (RN Animated, native driver → UI thread).
-const fadeAndRise: Interpolator = ({ current }) => ({
-  sceneStyle: {
-    opacity: current.progress.interpolate({ inputRange: [-1, 0, 1], outputRange: [0, 1, 0] }),
-    transform: [
-      {
-        translateY: current.progress.interpolate({
-          inputRange: [-1, 0, 1],
-          outputRange: [travel.tab, 0, travel.tab],
-        }),
-      },
-    ],
-  },
-});
-
-// Reduce Motion: keep the simple fade, drop the movement.
-const fadeOnly: Interpolator = ({ current }) => ({
-  sceneStyle: {
-    opacity: current.progress.interpolate({ inputRange: [-1, 0, 1], outputRange: [0, 1, 0] }),
-  },
-});
+// Without this the default theme is white and flashes between tab switches (Expo docs: native tabs → iOS 26 flashes).
+const theme = { ...DefaultTheme, colors: { ...DefaultTheme.colors, background: colors.canvas } };
+const content = { backgroundColor: colors.canvas };
 
 export default function TabsLayout() {
-  const reduced = useReducedMotion();
   return (
-    <Tabs
-      tabBar={(props) => <GlassTabBar {...props} />}
-      screenOptions={{
-        headerShown: false,
-        sceneStyle: { backgroundColor: colors.canvas },
-        animation: 'fade',
-        sceneStyleInterpolator: reduced ? fadeOnly : fadeAndRise,
-        transitionSpec: {
-          animation: 'timing',
-          config: { duration: duration.base, easing: Easing.bezier(0.25, 0.1, 0.25, 1) },
-        },
-      }}
-    >
-      <Tabs.Screen name="index" />
-      <Tabs.Screen name="orders" />
-      <Tabs.Screen name="pantry" />
-      <Tabs.Screen name="account" />
-    </Tabs>
+    <ThemeProvider value={theme}>
+      <NativeTabs
+        tintColor={colors.brand900}
+        labelStyle={{
+          default: { fontFamily: fontFamily.medium },
+          selected: { fontFamily: fontFamily.bold },
+        }}
+      >
+        <NativeTabs.Trigger name="(home)" contentStyle={content}>
+          <NativeTabs.Trigger.Label>Khám phá</NativeTabs.Trigger.Label>
+          <NativeTabs.Trigger.Icon sf={{ default: 'house', selected: 'house.fill' }} md="home" />
+        </NativeTabs.Trigger>
+        <NativeTabs.Trigger name="orders" contentStyle={content}>
+          <NativeTabs.Trigger.Label>Đơn của tôi</NativeTabs.Trigger.Label>
+          <NativeTabs.Trigger.Icon
+            sf={{ default: 'doc', selected: 'doc.fill' }}
+            md="receipt_long"
+          />
+        </NativeTabs.Trigger>
+        <NativeTabs.Trigger name="pantry" contentStyle={content}>
+          <NativeTabs.Trigger.Label>Tủ thực phẩm</NativeTabs.Trigger.Label>
+          <NativeTabs.Trigger.Icon
+            sf={{ default: 'shippingbox', selected: 'shippingbox.fill' }}
+            md="inventory_2"
+          />
+        </NativeTabs.Trigger>
+        <NativeTabs.Trigger name="account" contentStyle={content}>
+          <NativeTabs.Trigger.Label>Tài khoản</NativeTabs.Trigger.Label>
+          <NativeTabs.Trigger.Icon
+            sf={{ default: 'person', selected: 'person.fill' }}
+            md="person"
+          />
+        </NativeTabs.Trigger>
+      </NativeTabs>
+    </ThemeProvider>
   );
 }

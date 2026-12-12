@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
-import { StackTabBar } from '@/components/features/GlassTabBar';
 import { Text } from '@/components/ui/Text';
 import { colors, layout } from '@/design-system/tokens';
 import { CategoryHeader, CategoryRow } from '@/features/discovery/CategoryParts';
@@ -27,7 +26,11 @@ export default function Urgent() {
   return (
     <View style={styles.container}>
       <CategoryHeader title="Nhận sớm" />
-      <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+      <ScrollView
+        contentInsetAdjustmentBehavior="automatic"
+        contentContainerStyle={styles.content}
+        showsVerticalScrollIndicator={false}
+      >
         {/* figma 104:2475: header block 60 high at y125 (title 28 + sub 16 at +30), rows at y200 */}
         <View style={{ height: 60, marginBottom: 3 }}>
           <Text variant="largeTitle" style={{ fontSize: 24, lineHeight: 28 }}>
@@ -41,7 +44,6 @@ export default function Urgent() {
           <CategoryRow key={o.id} offer={o} height={92} />
         ))}
       </ScrollView>
-      <StackTabBar />
     </View>
   );
 }

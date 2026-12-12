@@ -127,3 +127,11 @@
 - **Mock mới**: 9 món 0đ (hủ tiếu Nam Vang, bánh mì thịt nguội, xôi gà, cơm tấm, phở bò, bún bò Huế, cháo lòng, bún riêu, bánh cuốn) + 9 merchant, ảnh Wikimedia Commons (`assets/images/offers/free/CREDITS.md`). Home/Category/Search sẽ hiện thêm các món này (Figma SB-015 chỉ có 4 món) — `MAP_PINS` giữ nguyên 3 ghim như Figma.
 - **GitHub Actions**: `ci.yml` (tsc, lint, jest, typecheck backend), `backend-deploy.yml`, `ios-ipa.yml` (macos-26: prebuild + xcodebuild → IPA unsigned; có secret chứng chỉ thì thêm IPA đã ký; tag `v*` đính kèm Release). `app.json` thêm `bundleIdentifier` `com.savebite.app`.
 - Chưa kiểm chứng được tại máy Windows: deploy lên Cloudflare thật (cần token — chưa có) và build IPA trên runner macOS. Backend đã test local bằng `wrangler dev` (D1 local).
+
+## 2026-12-12 — Tab bar Liquid Glass native
+
+- Thay `GlassTabBar` (JS) bằng `NativeTabs` (`expo-router/native-tabs`): thanh tab do iOS 26 vẽ (Liquid Glass thật, tự thích ứng nền + Reduce Transparency). Cần build bằng Xcode 26 (GitHub runner `macos-26` đã đáp ứng); Android dùng Material tab bar.
+- `app/(tabs)/index.tsx` → `app/(tabs)/(home)/index.tsx` và `app/discover/{category,map,nearby,saved,urgent}` → `app/(tabs)/(home)/discover/` để tab bar native vẫn hiện trên các màn đó (URL không đổi). `StackTabBar` bị xoá.
+- ScrollView các màn tab dùng `contentInsetAdjustmentBehavior="automatic"`; `layout.scrollBottomPadding` 104 → 16 (inset của tab bar do hệ thống cộng).
+- iOS 26 bỏ qua `backgroundColor`/`blurEffect` của tab bar (hệ thống tự quyết) — pill/viền/bo góc tự vẽ trong Figma không còn; đây là chủ ý theo chuẩn Apple.
+- Chưa xác minh trên thiết bị: spacing đáy các màn tab, màn bản đồ (sheet cách đáy 65 ước lượng), "Đã lưu" mở từ tab Tài khoản sẽ chuyển sang tab Khám phá.

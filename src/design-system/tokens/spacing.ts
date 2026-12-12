@@ -19,5 +19,5 @@ export const layout = {
   headerHeight: 56,
   bottomNavHeight: 95,
   glassButton: 50,
-  scrollBottomPadding: 104, // keeps content clear of the tab bar
+  scrollBottomPadding: 16, // breathing room only — the native tab bar inset is added automatically (contentInsetAdjustmentBehavior)
 } as const;

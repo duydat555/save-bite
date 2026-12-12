@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
-import { StackTabBar } from '@/components/features/GlassTabBar';
 import { AppMap } from '@/components/features/MapView';
 import { Text } from '@/components/ui/Text';
 import { CAMPUS } from '@/data/mock/mapPins';
@@ -30,7 +29,11 @@ export default function Nearby() {
   return (
     <View style={styles.container}>
       <CategoryHeader title="Quanh trường" />
-      <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+      <ScrollView
+        contentInsetAdjustmentBehavior="automatic"
+        contentContainerStyle={styles.content}
+        showsVerticalScrollIndicator={false}
+      >
         <AppMap
           mode="card"
           region={{ ...CAMPUS, latitudeDelta: 0.0075, longitudeDelta: 0.0075 }}
@@ -46,7 +49,6 @@ export default function Nearby() {
           <CategoryRow key={o.id} offer={o} />
         ))}
       </ScrollView>
-      <StackTabBar />
     </View>
   );
 }
