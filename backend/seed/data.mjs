@@ -14,6 +14,17 @@ export const merchants = [
   { id: 'merchant-chao-bac-sau', name: 'Cháo Bác Sáu', distanceM: 240, lat: 15.9752, lng: 108.2541 },
   { id: 'merchant-bun-rieu-di-bay', name: 'Bún Riêu Dì Bảy', distanceM: 380, lat: 15.9766, lng: 108.2522 },
   { id: 'merchant-banh-cuon-co-huong', name: 'Bánh Cuốn Cô Hương', distanceM: 450, lat: 15.9745, lng: 108.2557 },
+  // --- Đợt 2: đa dạng món (Đà Nẵng, Hà Nội, Sài Gòn) ---
+  { id: 'merchant-mi-quang-ba-tu', name: 'Mì Quảng Bà Tư', distanceM: 330, lat: 15.976, lng: 108.2551 },
+  { id: 'merchant-banh-xeo-co-lua', name: 'Bánh Xèo Cô Lụa', distanceM: 470, lat: 15.9736, lng: 108.2533 },
+  { id: 'merchant-bun-cha-ha-noi', name: 'Bún Chả Hà Nội 36', distanceM: 290, lat: 15.9749, lng: 108.2512 },
+  { id: 'merchant-goi-cuon-chi-mai', name: 'Gỏi Cuốn Chị Mai', distanceM: 360, lat: 15.9767, lng: 108.2543 },
+  { id: 'merchant-banh-bao-co-hong', name: 'Bánh Bao Cô Hồng', distanceM: 210, lat: 15.9741, lng: 108.2526 },
+  { id: 'merchant-che-di-sau', name: 'Chè Dì Sáu', distanceM: 430, lat: 15.9757, lng: 108.256 },
+  { id: 'merchant-banh-canh-chu-bay', name: 'Bánh Canh Cua Chú Bảy', distanceM: 540, lat: 15.973, lng: 108.2542 },
+  { id: 'merchant-bun-thit-nuong-anh-tin', name: 'Bún Thịt Nướng Anh Tín', distanceM: 390, lat: 15.9772, lng: 108.2529 },
+  { id: 'merchant-banh-beo-ba-lai', name: 'Bánh Bèo Bà Lài', distanceM: 260, lat: 15.9754, lng: 108.2519 },
+  { id: 'merchant-trai-cay-co-nga', name: 'Trái Cây Cô Nga', distanceM: 180, lat: 15.9744, lng: 108.2537 },
 ];
 
 export const offers = [
@@ -32,6 +43,17 @@ export const offers = [
   { id: 'offer-chao-long', merchantId: 'merchant-chao-bac-sau', title: 'Cháo lòng', category: 'meal', priceVnd: 0, stock: 7, start: '19:30', end: '20:30', image: 'offers/free/chao.jpg' },
   { id: 'offer-bun-rieu-cua', merchantId: 'merchant-bun-rieu-di-bay', title: 'Bún riêu cua', category: 'meal', priceVnd: 0, stock: 4, start: '19:00', end: '20:00', image: 'offers/free/bun-rieu.jpg' },
   { id: 'offer-banh-cuon-nong', merchantId: 'merchant-banh-cuon-co-huong', title: 'Bánh cuốn nhân thịt', category: 'meal', priceVnd: 0, stock: 6, start: '18:30', end: '19:30', image: 'offers/free/banh-cuon.jpg' },
+  // --- Đợt 2: đa dạng món, có cả món 0đ và món giá thấp ---
+  { id: 'offer-mi-quang', merchantId: 'merchant-mi-quang-ba-tu', title: 'Mì Quảng', category: 'meal', priceVnd: 0, stock: 5, start: '19:00', end: '20:00', image: 'offers/free/mi-quang.jpg' },
+  { id: 'offer-banh-xeo', merchantId: 'merchant-banh-xeo-co-lua', title: 'Bánh xèo tôm thịt', category: 'meal', priceVnd: 0, stock: 4, start: '19:30', end: '20:30', image: 'offers/free/banh-xeo.jpg' },
+  { id: 'offer-bun-cha', merchantId: 'merchant-bun-cha-ha-noi', title: 'Bún chả Hà Nội', category: 'meal', priceVnd: 0, stock: 3, start: '20:00', end: '21:00', image: 'offers/free/bun-cha.jpg' },
+  { id: 'offer-banh-beo', merchantId: 'merchant-banh-beo-ba-lai', title: 'Bánh bèo chén', category: 'meal', priceVnd: 0, stock: 8, start: '18:30', end: '19:30', image: 'offers/free/banh-beo.jpg' },
+  { id: 'offer-trai-cay-cat-san', merchantId: 'merchant-trai-cay-co-nga', title: 'Trái cây cắt sẵn', category: 'produce', priceVnd: 0, stock: 6, start: '20:00', end: '21:30', image: 'offers/free/trai-cay.jpg' },
+  { id: 'offer-goi-cuon-tom', merchantId: 'merchant-goi-cuon-chi-mai', title: 'Gỏi cuốn tôm thịt', category: 'meal', priceVnd: 15000, stock: 6, start: '18:00', end: '19:00', image: 'offers/free/goi-cuon.jpg' },
+  { id: 'offer-banh-bao-nhan-thit', merchantId: 'merchant-banh-bao-co-hong', title: 'Bánh bao nhân thịt', category: 'bakery', priceVnd: 12000, stock: 7, start: '18:30', end: '19:30', image: 'offers/free/banh-bao.jpg' },
+  { id: 'offer-che-dau-xanh', merchantId: 'merchant-che-di-sau', title: 'Chè đậu xanh nha đam', category: 'meal', priceVnd: 10000, stock: 5, start: '19:00', end: '20:00', image: 'offers/free/che.jpg' },
+  { id: 'offer-banh-canh-cua', merchantId: 'merchant-banh-canh-chu-bay', title: 'Bánh canh cua', category: 'meal', priceVnd: 20000, stock: 4, start: '19:30', end: '20:30', image: 'offers/free/banh-canh.jpg' },
+  { id: 'offer-bun-thit-nuong', merchantId: 'merchant-bun-thit-nuong-anh-tin', title: 'Bún thịt nướng', category: 'meal', priceVnd: 25000, stock: 3, start: '19:00', end: '20:00', image: 'offers/free/bun-thit-nuong.jpg' },
 ];
 
 export const demoUser = {

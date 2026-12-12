@@ -12,12 +12,12 @@ describe('offerRepository', () => {
     expect(free.map((o) => o.title)).toEqual(
       expect.arrayContaining(['Hủ tiếu Nam Vang', 'Bánh mì thịt nguội']),
     );
-    expect(free.length).toBeGreaterThanOrEqual(9);
+    expect(free.length).toBeGreaterThanOrEqual(14);
   });
 
   it('lists offers joined with their merchant', async () => {
     const list = await offerRepository.list();
-    expect(list).toHaveLength(14); // 5 Figma offers + 9 free (0đ) dishes
+    expect(list).toHaveLength(24); // 5 Figma offers + 9 free (0đ) dishes + 10 more
     expect(list.slice(0, 5).map((o) => o.id)).toContain('offer-banh-mi-men-tu-nhien');
     expect(list.every((o) => o.merchant?.id === o.merchantId)).toBe(true);
   });

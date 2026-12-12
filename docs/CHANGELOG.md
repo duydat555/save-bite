@@ -135,3 +135,8 @@
 - ScrollView các màn tab dùng `contentInsetAdjustmentBehavior="automatic"`; `layout.scrollBottomPadding` 104 → 16 (inset của tab bar do hệ thống cộng).
 - iOS 26 bỏ qua `backgroundColor`/`blurEffect` của tab bar (hệ thống tự quyết) — pill/viền/bo góc tự vẽ trong Figma không còn; đây là chủ ý theo chuẩn Apple.
 - Chưa xác minh trên thiết bị: spacing đáy các màn tab, màn bản đồ (sheet cách đáy 65 ước lượng), "Đã lưu" mở từ tab Tài khoản sẽ chuyển sang tab Khám phá.
+
+## 2026-12-12 — Mock đợt 2 (đa dạng món) + deploy
+
+- Thêm 10 món/10 merchant: mì Quảng, bánh xèo, bún chả, bánh bèo (Đà Nẵng), trái cây cắt sẵn (0đ) và gỏi cuốn 15K, bánh bao 12K, chè 10K, bánh canh cua 20K, bún thịt nướng 25K. Tổng 24 offer / 22 merchant. Ảnh Wikimedia Commons (CREDITS.md). Tìm/chọn ảnh bằng Commons API; agent-reach (kênh web) được cài và thử nhưng kênh đọc trang đang tạm lỗi nên không dùng được.
+- Đã deploy lên Cloudflare (D1 + ảnh): `/api/offers` trả 24 món.

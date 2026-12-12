@@ -20,6 +20,16 @@ export const MERCHANT_COORDS: Record<string, LatLng> = {
   'merchant-chao-bac-sau': { latitude: 15.9752, longitude: 108.2541 },
   'merchant-bun-rieu-di-bay': { latitude: 15.9766, longitude: 108.2522 },
   'merchant-banh-cuon-co-huong': { latitude: 15.9745, longitude: 108.2557 },
+  'merchant-mi-quang-ba-tu': { latitude: 15.976, longitude: 108.2551 },
+  'merchant-banh-xeo-co-lua': { latitude: 15.9736, longitude: 108.2533 },
+  'merchant-bun-cha-ha-noi': { latitude: 15.9749, longitude: 108.2512 },
+  'merchant-goi-cuon-chi-mai': { latitude: 15.9767, longitude: 108.2543 },
+  'merchant-banh-bao-co-hong': { latitude: 15.9741, longitude: 108.2526 },
+  'merchant-che-di-sau': { latitude: 15.9757, longitude: 108.256 },
+  'merchant-banh-canh-chu-bay': { latitude: 15.973, longitude: 108.2542 },
+  'merchant-bun-thit-nuong-anh-tin': { latitude: 15.9772, longitude: 108.2529 },
+  'merchant-banh-beo-ba-lai': { latitude: 15.9754, longitude: 108.2519 },
+  'merchant-trai-cay-co-nga': { latitude: 15.9744, longitude: 108.2537 },
 };
 
 // SB-016 shows one price pin per offer ("Bản đồ · 3"). Tiệm Bánh A has two offers: the second pin is nudged ~55 m north
