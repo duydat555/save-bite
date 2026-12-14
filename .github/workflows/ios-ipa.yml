@@ -29,6 +29,8 @@ jobs:
       # URL công khai (không phải bí mật) của Worker đã deploy; ưu tiên URL từ job backend nếu có.
       EXPO_PUBLIC_API_URL: ${{ needs.backend.outputs.api_url || 'https://savebite-api.savebite-fc3018.workers.dev' }}
       EXPO_NO_TELEMETRY: '1'
+      # Bật Dev hub (chạm 5 lần tiêu đề Tài khoản / giữ thẻ hồ sơ) trong IPA demo.
+      EXPO_PUBLIC_DEMO_MODE: 'true'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
